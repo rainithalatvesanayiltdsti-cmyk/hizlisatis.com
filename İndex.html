@@ -94,4 +94,45 @@
   <main>
     <h2>Kategoriler</h2>
     <div class="categories">
-      <div class="category" onclick="chooseCategory('T
+      <div class="category" onclick="chooseCategory('Telefon')">Telefon</div>
+<div class="category" onclick="chooseCategory('Vasıta')">Vasıta</div>
+<div class="category" onclick="chooseCategory('Elektronik')">Elektronik</div>
+<div class="category" onclick="chooseCategory('Ev & Yaşam')">Ev & Yaşam</div>
+</div>
+
+<h2>Öne çıkan ilanlar</h2>
+<div id="listings" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+  <div class="listing-card" data-category="Telefon" style="background:white;padding:16px;border-radius:10px;">
+    <h3>Akıllı telefon</h3><p>Temiz kullanılmış</p><strong>8.500 TL</strong>
+  </div>
+  <div class="listing-card" data-category="Vasıta" style="background:white;padding:16px;border-radius:10px;">
+    <h3>Şehir otomobili</h3><p>Bakımlı, düşük kilometre</p><strong>450.000 TL</strong>
+  </div>
+  <div class="listing-card" data-category="Elektronik" style="background:white;padding:16px;border-radius:10px;">
+    <h3>Dizüstü bilgisayar</h3><p>Çalışır durumda</p><strong>12.000 TL</strong>
+  </div>
+  <div class="listing-card" data-category="Ev & Yaşam" style="background:white;padding:16px;border-radius:10px;">
+    <h3>Çalışma masası</h3><p>İyi durumda</p><strong>2.000 TL</strong>
+  </div>
+</div>
+</main>
+
+<script>
+let selectedCategory = "";
+
+function filterListings() {
+  const query = document.getElementById("searchInput").value.toLocaleLowerCase("tr-TR");
+  document.querySelectorAll(".listing-card").forEach(card => {
+    const matchesText = card.innerText.toLocaleLowerCase("tr-TR").includes(query);
+    const matchesCategory = !selectedCategory || card.dataset.category === selectedCategory;
+    card.style.display = matchesText && matchesCategory ? "block" : "none";
+  });
+}
+
+function chooseCategory(category) {
+  selectedCategory = selectedCategory === category ? "" : category;
+  filterListings();
+}
+</script>
+</body>
+</html>
