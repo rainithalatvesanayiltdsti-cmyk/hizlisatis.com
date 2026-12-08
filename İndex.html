@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HızlıSatış | Al, sat, kolayca bul</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif; color: #202938;
+      background: #f5f7fa;
+    }
+    header {
+      background: #fff; padding: 18px 6%; display: flex;
+      align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #e5e9ef;
+    }
+    .logo { color: #087f5b; font-size: 25px; font-weight: 800; }
+    .logo span { color: #202938; }
+    .top-button, .search button, .sell-button {
+      background: #087f5b; color: white; border: 0; border-radius: 9px;
+      padding: 12px 17px; font-weight: bold; cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(120deg, #087f5b, #12a477);
+      color: white; text-align: center; padding: 48px 18px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 34px; }
+    .hero p { margin: 0 0 24px; }
+    .search {
+      max-width: 700px; margin: auto; display: flex; gap: 8px;
+      background: white; padding: 7px; border-radius: 12px;
+    }
+    .search input {
+      flex: 1; min-width: 0; border: 0; outline: 0;
+      padding: 12px; font-size: 16px;
+    }
+    main { max-width: 1100px; margin: 30px auto; padding: 0 18px; }
+    h2 { font-size: 22px; }
+    .categories {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; margin-bottom: 30px;
+    }
+    .category {
+      background: white; padding: 18px 10px; text-align: center;
+      border-radius: 12px; cursor: pointer; border: 1px solid #e6eaf0;
+    }
+    .category:hover { border-color: #087f5b; }
+    .category b { display: block; margin-top: 7px; }
+    .listings {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .card {
+      background: white; border: 1px solid #e6eaf0;
+      border-radius: 12px; overflow: hidden;
+    }
+    .photo {
+      height: 155px; display: grid; place-items: center;
+      background: #e9f3ef; font-size: 58px;
+    }
+    .details { padding: 14px; }
+    .details h3 { margin: 0 0 9px; font-size: 17px; }
+    .price { color: #087f5b; font-size: 19px; font-weight: bold; }
+    .location { color: #77808c; font-size: 14px; margin-top: 8px; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 25px; }
+    footer { text-align: center; color: #77808c; padding: 28px; }
+    @media (max-width: 700px) {
+      .listings { grid-template-columns: repeat(2, 1fr); }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 27px; }
+      header { padding: 14px 5%; }
+    }
+    @media (max-width: 430px) {
+      .listings { grid-template-columns: 1fr; }
+      .search button { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Hızlı<span>Satış</span></div>
+    <button class="top-button" onclick="alert('İlan verme özelliği yakında!')">＋ İlan ver</button>
+  </header>
+
+  <section class="hero">
+    <h1>Aradığını hızlıca bul, kolayca sat</h1>
+    <p>İkinci el ürünler ve fırsatlar HızlıSatış’ta</p>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Ne arıyorsunuz?">
+      <button onclick="filterListings()">Ara</button>
+    </div>
+  </section>
+
+  <main>
+    <h2>Kategoriler</h2>
+    <div class="categories">
+      <div class="category" onclick="chooseCategory('T
